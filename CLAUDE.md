@@ -6,27 +6,27 @@
 
 ## Commands
 
-| Command | Purpose |
-| --- | --- |
-| `:Lazy` | Plugin manager UI |
-| `:Lazy sync` | Install + clean + update (rewrites lazy-lock.json) |
-| `:Lazy restore` | Restore lazy-lock.json versions |
-| `:Lazy update` | Update plugins, write lazy-lock.json |
-| `:Mason` | Manage LSP / linter / formatter |
-| `:LazyExtras` | Manage extras (writes lazyvim.json) |
-| `:checkhealth` | Diagnose environment |
-| `:ConformInfo` | Show current buffer's formatter |
+| Command         | Purpose                                            |
+| --------------- | -------------------------------------------------- |
+| `:Lazy`         | Plugin manager UI                                  |
+| `:Lazy sync`    | Install + clean + update (rewrites lazy-lock.json) |
+| `:Lazy restore` | Restore lazy-lock.json versions                    |
+| `:Lazy update`  | Update plugins, write lazy-lock.json               |
+| `:Mason`        | Manage LSP / linter / formatter                    |
+| `:LazyExtras`   | Manage extras (writes lazyvim.json)                |
+| `:checkhealth`  | Diagnose environment                               |
+| `:ConformInfo`  | Show current buffer's formatter                    |
 
-Lua format: run `stylua lua/` manually, or conform.nvim applies on save (Mason installs `stylua`; coexists with system one). Config: `stylua.toml` (2-space indent, 120 cols).
+Lua format: run `stylua lua/` manually, or conform.nvim applies on save (Mason installs `stylua`; coexists with system one). Config: `stylua.toml`.
 JS/TS/CSS/JSON/Markdown → prettier (`formatting.prettier` extra). Format only when project has prettier config file (`.prettierrc` etc.) (`vim.g.lazyvim_prettier_needs_config = true`, see `options.lua`) — avoids polluting projects without prettier.
 
 ## Cross-machine sync
 
 Repo syncs across machines (Windows + Linux VPS) via `git push` / `git pull`. Two kinds of setup, keep distinct: travels with repo vs per-machine.
 
-| Item | Travels with repo | Note |
-| --- | --- | --- |
-| `.gitattributes` (LF line endings) | Yes (versioned) | Effective on clone, no setup |
+| Item                                   | Travels with repo  | Note                                                       |
+| -------------------------------------- | ------------------ | ---------------------------------------------------------- |
+| `.gitattributes` (LF line endings)     | Yes (versioned)    | Effective on clone, no setup                               |
 | `merge.autoStash` / `rebase.autoStash` | No (not versioned) | Lives in `~/.gitconfig`, **set once per machine manually** |
 
 - **`lazy-lock.json` is auto-written**: `:Lazy update` rewrites it. Commit + push right after installing plugins. Two machines committing different versions on same line = real merge conflict; autoStash cannot fix; pick version manually (usually the newer update).
@@ -95,7 +95,7 @@ git config --global pull.rebase true    # 搭配 rebase.autoStash（1.8.4+ 即�
 
 ### Line-ending refresh for existing checkouts (once per machine)
 
-After `.gitattributes` was added, CRLF files already checked out are not auto-converted:
+Checkouts older than `.gitattributes` keep CRLF files; not auto-converted:
 
 ```bash
 git status                              # 必須先確認乾淨，下一行會丟棄未提交變更
@@ -206,15 +206,15 @@ nvim --version | head -1                 # 應 ≥ 0.11.2
 
 ### Required
 
-| Tool | Package (Ubuntu/Debian) | Needed by |
-| --- | --- | --- |
-| `git` | `git` | lazy.nvim bootstrap, gitsigns |
-| `gcc` / `clang` | `gcc` | nvim-treesitter parser compile |
-| `fzf` | `fzf` | editor.fzf (fzf-lua) |
-| `ripgrep` | `ripgrep` | fzf search, grug-far |
-| `fd` | `fd-find` | fzf file search |
-| `node` + `npm` | `nodejs npm` | TS/Tailwind/Solidity LSP, markdown-preview, prettier |
-| `python3` + `pip` | `python3 python3-pip` | Only if `lang.python` extra enabled (currently not) |
+| Tool                   | Package (Ubuntu/Debian)                   | Needed by                                                                                                                                                                                        |
+| ---------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `git`                  | `git`                                     | lazy.nvim bootstrap, gitsigns                                                                                                                                                                    |
+| `gcc` / `clang`        | `gcc`                                     | nvim-treesitter parser compile                                                                                                                                                                   |
+| `fzf`                  | `fzf`                                     | editor.fzf (fzf-lua)                                                                                                                                                                             |
+| `ripgrep`              | `ripgrep`                                 | fzf search, grug-far                                                                                                                                                                             |
+| `fd`                   | `fd-find`                                 | fzf file search                                                                                                                                                                                  |
+| `node` + `npm`         | `nodejs npm`                              | TS/Tailwind/Solidity LSP, markdown-preview, prettier                                                                                                                                             |
+| `python3` + `pip`      | `python3 python3-pip`                     | Only if `lang.python` extra enabled (currently not)                                                                                                                                              |
 | `wl-copy` / `wl-paste` | `wl-clipboard` (Wayland) or `xclip` (X11) | Local `unnamedplus` clipboard sync; missing → `y` cannot reach system clipboard. **Pure-SSH VPS without GUI: skip** — OSC 52 uses terminal escape sequences, bypasses local X11/Wayland provider |
 
 ```bash
@@ -239,14 +239,14 @@ Mason `PATH = "prepend"`: broken Mason copy not removed shadows `~/.cargo/bin`. 
 
 ### Mason auto-installs (no manual step after entering nvim)
 
-- **LSP**: lua_ls, vtsls, cssls, tailwindcss-language-server, yaml-language-server, taplo, jsonls, solidity-ls, marksman
+- **LSP**: lua_ls, vtsls, cssls, tailwindcss-language-server, yaml-language-server, taplo, jsonls, solidity_ls, marksman
 - **Formatter**: prettier, stylua, shfmt, markdown-toc
 - **Linter**: markdownlint-cli2, sqlfluff
 
 ### Optional
 
-| Tool | Purpose |
-| --- | --- |
-| `psql` / `mysql` / `sqlite3` | lang.sql + vim-dadbod |
-| `solc` | lang.solidity contract compile |
-| `lazygit` | `<leader>gg` Git UI. Not in apt; fetch `lazygit_<ver>_Linux_x86_64.tar.gz` from [GitHub release](https://github.com/jesseduffield/lazygit/releases), extract `lazygit`, then `sudo install lazygit /usr/local/bin/` |
+| Tool                         | Purpose                                                                                                                                                                                                             |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `psql` / `mysql` / `sqlite3` | lang.sql + vim-dadbod                                                                                                                                                                                               |
+| `solc`                       | lang.solidity contract compile                                                                                                                                                                                      |
+| `lazygit`                    | `<leader>gg` Git UI. Not in apt; fetch `lazygit_<ver>_Linux_x86_64.tar.gz` from [GitHub release](https://github.com/jesseduffield/lazygit/releases), extract `lazygit`, then `sudo install lazygit /usr/local/bin/` |

@@ -16,6 +16,7 @@ Built on [LazyVim](https://github.com/LazyVim/LazyVim) and synced between Window
 - [Formatting](#-formatting)
 - [Directory structure](#-directory-structure)
 - [Skills](#-skills)
+- [Hooks](#-hooks)
 - [More details](#-more-details)
 - [License](#-license)
 
@@ -61,13 +62,13 @@ On Windows the tools above can be installed with `winget`; the full list of Linu
 
 ## 🔌 Enabled extras
 
-| Category | Extra |
-| --- | --- |
-| AI | `ai.claudecode` |
-| Editor | `editor.fzf` |
-| Formatting | `formatting.prettier` |
-| Lang (web) | `lang.typescript`, `lang.tailwind`, `lang.json`, `lang.yaml`, `lang.toml` |
-| Lang (other) | `lang.markdown`, `lang.sql`, `lang.git`, `lang.solidity` |
+| Category     | Extra                                                                     |
+| ------------ | ------------------------------------------------------------------------- |
+| AI           | `ai.claudecode`                                                           |
+| Editor       | `editor.fzf`                                                              |
+| Formatting   | `formatting.prettier`                                                     |
+| Lang (web)   | `lang.typescript`, `lang.tailwind`, `lang.json`, `lang.yaml`, `lang.toml` |
+| Lang (other) | `lang.markdown`, `lang.sql`, `lang.git`, `lang.solidity`                  |
 
 To add language support, use `:LazyExtras` first instead of configuring LSP by hand.
 
@@ -75,16 +76,16 @@ To add language support, use `:LazyExtras` first instead of configuring LSP by h
 
 Custom specs live in `lua/plugins/`:
 
-| File | Plugin | Highlights |
-| --- | --- | --- |
-| `colorschema.lua` | cyberdream.nvim | Theme with `lazy=false priority=1000`, green foreground |
-| `blink.lua` | blink.cmp | `<CR>` accepts selection or inserts newline; no preselect |
-| `css.lua` | treesitter / cssls / tailwindcss / highlight-colors | Tailwind v4 `configFile`, `unknownAtRules` ignored |
-| `typescript.lua` | vtsls | `maxTsServerMemory` 1024 / 4096 MB by core count |
-| `snacks.lua` | snacks.explorer | Shows hidden and gitignored files; `.env*` forced visible |
-| `fzf.lua` | fzf-lua | files/grep scan hidden files, excluding `.git` and `.jj` |
-| `lint.lua` | nvim-lint | Fixes markdownlint-cli2 `cwd` on Windows |
-| `markdown.lua` | render-markdown.nvim | Disabled (`enabled = false`) |
+| File              | Plugin                                              | Highlights                                                |
+| ----------------- | --------------------------------------------------- | --------------------------------------------------------- |
+| `colorschema.lua` | cyberdream.nvim                                     | Theme with `lazy=false priority=1000`, green foreground   |
+| `blink.lua`       | blink.cmp                                           | `<CR>` accepts selection or inserts newline; no preselect |
+| `css.lua`         | treesitter / cssls / tailwindcss / highlight-colors | Tailwind v4 `configFile`, `unknownAtRules` ignored        |
+| `typescript.lua`  | vtsls                                               | `maxTsServerMemory` 1024 / 4096 MB by core count          |
+| `snacks.lua`      | snacks.explorer                                     | Shows hidden and gitignored files; `.env*` forced visible |
+| `fzf.lua`         | fzf-lua                                             | files/grep scan hidden files, excluding `.git` and `.jj`  |
+| `lint.lua`        | nvim-lint                                           | Fixes markdownlint-cli2 `cwd` on Windows                  |
+| `markdown.lua`    | render-markdown.nvim                                | Disabled (`enabled = false`)                              |
 
 - **css.lua** — Tailwind v4 `configFile` points to `app/globals.css`
 - **snacks.lua** — gitignored files include `.git`; `.env*` is forced visible through `include`
@@ -92,28 +93,28 @@ Custom specs live in `lua/plugins/`:
 
 ## ⌨️ Keymaps
 
-| Key | Mode | Action |
-| --- | --- | --- |
-| `jj` | insert | Leave insert mode |
-| `<CR>` | insert (while completing) | blink: accept the selected item, otherwise newline |
-| `<C-Space>` | insert | blink: trigger completion manually / show documentation |
-| `<leader>e` | normal | Open the snacks.explorer file explorer |
-| `H` / `I` | explorer sidebar | Temporarily toggle hidden / ignored files |
+| Key         | Mode                      | Action                                                  |
+| ----------- | ------------------------- | ------------------------------------------------------- |
+| `jj`        | insert                    | Leave insert mode                                       |
+| `<CR>`      | insert (while completing) | blink: accept the selected item, otherwise newline      |
+| `<C-Space>` | insert                    | blink: trigger completion manually / show documentation |
+| `<leader>e` | normal                    | Open the snacks.explorer file explorer                  |
+| `H` / `I`   | explorer sidebar          | Temporarily toggle hidden / ignored files               |
 
 Everything else uses LazyVim's default keymaps.
 
 ## ⚡ Commands
 
-| Command | Purpose |
-| --- | --- |
-| `:Lazy` | Plugin manager UI |
-| `:Lazy sync` | Install + clean + update (rewrites `lazy-lock.json`) |
-| `:Lazy restore` | Restore the versions in `lazy-lock.json` |
-| `:Lazy update` | Update plugins and write `lazy-lock.json` |
-| `:Mason` | Manage LSP / linter / formatter |
-| `:LazyExtras` | Manage extras (writes `lazyvim.json`) |
-| `:checkhealth` | Diagnose the environment |
-| `:ConformInfo` | Show the current buffer's formatter |
+| Command         | Purpose                                              |
+| --------------- | ---------------------------------------------------- |
+| `:Lazy`         | Plugin manager UI                                    |
+| `:Lazy sync`    | Install + clean + update (rewrites `lazy-lock.json`) |
+| `:Lazy restore` | Restore the versions in `lazy-lock.json`             |
+| `:Lazy update`  | Update plugins and write `lazy-lock.json`            |
+| `:Mason`        | Manage LSP / linter / formatter                      |
+| `:LazyExtras`   | Manage extras (writes `lazyvim.json`)                |
+| `:checkhealth`  | Diagnose the environment                             |
+| `:ConformInfo`  | Show the current buffer's formatter                  |
 
 `checker` is off, so run `:Lazy update` manually.
 
@@ -134,18 +135,19 @@ stylua.toml           # Lua formatter config
 .gitignore            # ignores temp/debug files
 .neoconf.json         # neoconf/neodev: lets lua_ls know the nvim API
 README.md             # this file
+CLAUDE.md             # project instructions
 LICENSE               # Apache 2.0
 skills-lock.json      # skill sources and hashes
 
 .claude/
-  settings.json       # Claude Code project settings (permissions, SessionStart hook)
+  settings.json       # project settings, hook
   skills/             # neovim, lazy-nvim-optimization
 .agents/skills/       # installer copy of the same skills (plus caveman)
 
 lua/
   config/
-    lazy.lua          # bootstrap + global settings (concurrency by core count, checker off)
-    options.lua       # vim.opt overrides, Windows compiler detection, Linux OOM, SSH OSC 52 clipboard, prettier needs config, sql omni maps off
+    lazy.lua          # bootstrap, global settings
+    options.lua       # vim.opt, compiler, OOM, OSC 52
     keymaps.lua       # custom keymaps (jj → <Esc>)
     autocmds.lua      # disables wrap_spell, turns off vtsls semantic tokens
   plugins/
@@ -157,10 +159,20 @@ lua/
 
 Project skills for Claude Code live in `.claude/skills/`:
 
-- `neovim` — guide to this config: plugins, keybindings, LSP, debugging
-- `lazy-nvim-optimization` — startup profiling and lazy-loading specs
+| Name                     | Purpose                                                    |
+| ------------------------ | ---------------------------------------------------------- |
+| `neovim`                 | Guide to this config: plugins, keybindings, LSP, debugging |
+| `lazy-nvim-optimization` | Startup profiling and lazy-loading specs                   |
 
 `.agents/skills/` holds the installer's copy and `skills-lock.json` pins source and hash of each skill.
+
+## 🪝 Hooks
+
+Registered in `.claude/settings.json`:
+
+| Script                           | Event          | Purpose                              |
+| -------------------------------- | -------------- | ------------------------------------ |
+| `settings.json (inline command)` | `SessionStart` | Injects the caveman terse-reply mode |
 
 ## 📝 More details
 
