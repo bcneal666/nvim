@@ -17,7 +17,7 @@
 | `:checkhealth`  | Diagnose environment                               |
 | `:ConformInfo`  | Show current buffer's formatter                    |
 
-Lua format: run `stylua lua/` manually, or conform.nvim applies on save (Mason installs `stylua`; coexists with system one). Config: `stylua.toml`.
+Lua format: conform.nvim applies on save, or run `stylua lua/` manually. Mason installs `stylua` outside shell PATH (coexists with system one, if any); if no system `stylua`, on Linux run `~/.local/share/nvim/mason/bin/stylua lua/`. Config: `stylua.toml`.
 JS/TS/CSS/JSON/Markdown → prettier (`formatting.prettier` extra). Format only when project has prettier config file (`.prettierrc` etc.) (`vim.g.lazyvim_prettier_needs_config = true`, see `options.lua`) — avoids polluting projects without prettier.
 
 ## Cross-machine sync

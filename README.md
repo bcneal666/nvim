@@ -126,34 +126,43 @@ Everything else uses LazyVim's default keymaps.
 ## 📁 Directory structure
 
 ```text
-init.lua              # entry point: require("config.lazy")
-lazyvim.json          # LazyVim extras list
-lazy-lock.json        # plugin version lock
-stylua.toml           # Lua formatter config
-.markdownlint.json    # markdownlint config
-.gitattributes        # line endings unified to LF
-.gitignore            # ignores temp/debug files
-.neoconf.json         # neoconf/neodev: lets lua_ls know the nvim API
-README.md             # this file
-CLAUDE.md             # project instructions
-LICENSE               # Apache 2.0
-skills-lock.json      # skill sources and hashes
-
-.claude/
-  settings.json       # project settings, hook
-  skills/             # neovim, lazy-nvim-optimization
-.agents/skills/       # installer copy of the same skills (plus caveman)
-
-lua/
-  config/
-    lazy.lua          # bootstrap, global settings
-    options.lua       # vim.opt, compiler, OOM, OSC 52
-    keymaps.lua       # custom keymaps (jj → <Esc>)
-    autocmds.lua      # disables wrap_spell, turns off vtsls semantic tokens
-  plugins/
-    colorschema.lua, blink.lua, css.lua, lint.lua,
-    markdown.lua, typescript.lua, snacks.lua, fzf.lua
+.
+├── init.lua              # entry point
+├── lazyvim.json          # LazyVim extras
+├── lazy-lock.json        # plugin versions
+├── stylua.toml           # Lua formatter
+├── .markdownlint.json    # markdownlint config
+├── .gitattributes        # LF line endings
+├── .gitignore            # ignored files
+├── .neoconf.json         # lua_ls nvim API
+├── README.md             # this file
+├── CLAUDE.md             # project instructions
+├── LICENSE               # Apache 2.0
+├── skills-lock.json      # skill hashes
+├── .claude/
+│   ├── settings.json     # permissions, hook
+│   └── skills/           # project skills
+├── .agents/skills/       # installer copy
+└── lua/
+    ├── config/
+    │   ├── lazy.lua      # bootstrap
+    │   ├── options.lua   # editor options
+    │   ├── keymaps.lua   # custom keymaps
+    │   └── autocmds.lua  # custom autocmds
+    └── plugins/
+        ├── colorschema.lua
+        ├── blink.lua
+        ├── css.lua
+        ├── lint.lua
+        ├── markdown.lua
+        ├── typescript.lua
+        ├── snacks.lua
+        └── fzf.lua
 ```
+
+- `options.lua` — also covers Windows compiler detection, Linux OOM priority and the OSC 52 clipboard
+- `autocmds.lua` — disables `wrap_spell` and turns off vtsls semantic tokens
+- `.agents/skills/` — also contains `caveman`
 
 ## 🧩 Skills
 
