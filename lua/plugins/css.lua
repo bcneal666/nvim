@@ -62,7 +62,7 @@ return {
     "brenoprata10/nvim-highlight-colors",
     event = { "BufReadPre", "BufNewFile" },
     opts = {
-      render = "background",  -- 以顏色值本身的背景顯示色塊（最直觀）
+      render = "background", -- 以顏色值本身的背景顯示色塊（最直觀）
       enable_tailwind = true, -- 同時支援 Tailwind CSS class 顏色預覽
     },
   },
