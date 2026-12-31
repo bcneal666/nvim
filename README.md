@@ -47,7 +47,7 @@ The first launch bootstraps lazy.nvim automatically, and Mason installs LSP serv
   - vtsls memory cap: ≤4 cores 1024 MB, more cores 4096 MB
   - lazy.nvim install concurrency: ≤4 cores 2, multi-core Linux capped at 8, Windows keeps the lazy.nvim default
 - **Windows-friendly** — GCC/Clang auto-detection
-- **SSH sessions** switch the clipboard to OSC 52 automatically, and yanks are mirrored back to the local `+` register; inside tmux you also need `set-clipboard on`, see [CLAUDE.md](./CLAUDE.md#clipboard-local-vs-ssh)
+- **SSH sessions and headless herdr terminals** switch the clipboard to OSC 52 automatically, and yanks are mirrored back to the local `+` register; inside tmux you also need `set-clipboard on`, see [CLAUDE.md](./CLAUDE.md#clipboard-local-vs-remote)
 
 ## 📦 Requirements
 
@@ -137,6 +137,10 @@ Everything else uses LazyVim's default keymaps.
 ├── .neoconf.json         # lua_ls nvim API
 ├── README.md             # this file
 ├── CLAUDE.md             # project instructions
+├── DESIGN.md             # design rules
+├── REVIEW.md             # review checks
+├── PRODUCT.md            # product overview
+├── SECURITY.md           # security notes
 ├── LICENSE               # Apache 2.0
 ├── skills-lock.json      # skill hashes
 ├── .claude/

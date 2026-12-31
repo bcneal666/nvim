@@ -32,12 +32,12 @@ Repo syncs across machines (Windows + Linux VPS) via `git push` / `git pull`. Tw
 - **`lazy-lock.json` is auto-written**: `:Lazy update` rewrites it. Commit + push right after installing plugins. Two machines committing different versions on same line = real merge conflict; autoStash cannot fix; pick version manually (usually the newer update).
 - **Line endings unified to LF**: `.gitattributes` sets `eol=lf` on all tracked files, avoiding whole-file fake diffs between Windows (system `core.autocrlf=true`) and Linux. Never change `core.autocrlf`; `.gitattributes` `eol` outranks it.
 
-### Clipboard (local vs SSH)
+### Clipboard (local vs remote)
 
-`options.lua` detects SSH session via `SSH_TTY` / `SSH_CONNECTION`; only remote (e.g. VPS) sets `vim.g.clipboard` to OSC 52. Local: not triggered, uses nvim built-in detection (Wayland/X11 via `wl-copy` / `xclip`).
+`options.lua` sets `vim.g.clipboard` to OSC 52 in two remote cases: an SSH session (`SSH_TTY` / `SSH_CONNECTION`), or a herdr terminal on headless Linux (`HC_TERMINAL_ID` set, no `DISPLAY` / `WAYLAND_DISPLAY`; herdr-core terminals carry no `SSH_*`). The herdr desktop app must also allow writes (`clipboard_write` in its `settings.json`, default `true`). Local: not triggered, uses nvim built-in detection (Wayland/X11 via `wl-copy` / `xclip`).
 
 - **Paste reads only nvim's own register**, no OSC 52 query: `vim.ui.clipboard.osc52` paste waits up to 10 s for terminal response, and most terminals need per-read authorization — cost too high
-- **Yank auto-mirrors to `+`**: `clipboard` left empty (no `unnamedplus`); `TextYankPost` autocmd writes `+` (triggers OSC 52) only on yank (not `d`/`x`/`c`) with no register specified; `v` select then `y` lands on local machine; yank with explicit register like `"ay` not mirrored
+- **Yank auto-mirrors to `+`**: `clipboard` set empty in that block (no `unnamedplus`); `TextYankPost` autocmd writes `+` (triggers OSC 52) only on yank (not `d`/`x`/`c`) with no register specified; `v` select then `y` lands on local machine; yank with explicit register like `"ay` not mirrored
 - **VPS running tmux**: add these two lines to `~/.tmux.conf` (tmux 2.6+, not versioned, per machine):
 
   ```tmux
@@ -117,6 +117,10 @@ stylua.toml           # Lua formatter 設定
 .gitignore            # 忽略暫存/除錯檔案
 .neoconf.json         # neoconf/neodev：讓 lua_ls 認得 nvim API
 README.md             # 對外說明（安裝、設定、鍵位）
+DESIGN.md             # 主題與介面觀察值
+REVIEW.md             # code review 檢查指令與生成路徑
+PRODUCT.md            # 產品說明
+SECURITY.md           # 安全性說明
 LICENSE               # Apache 2.0
 skills-lock.json      # skills 來源與雜湊鎖定
 
@@ -128,7 +132,7 @@ skills-lock.json      # skills 來源與雜湊鎖定
 lua/
   config/
     lazy.lua          # bootstrap + 全域設定（並發依核數、checker 關）
-    options.lua       # vim.opt 覆寫（wrap、shada 上限、Windows 編譯器偵測、Linux OOM、prettier 需設定檔、停用 sql omni 鍵位、SSH OSC 52 剪貼簿）
+    options.lua       # vim.opt 覆寫（wrap、shada 上限、Windows 編譯器偵測、Linux OOM、prettier 需設定檔、停用 sql omni 鍵位、SSH／herdr OSC 52 剪貼簿）
     keymaps.lua       # 自訂快捷鍵（jj → <Esc>，離開 insert 模式）
     autocmds.lua      # 自訂 autocmd（停用 wrap_spell、關 vtsls semantic tokens）
   plugins/
